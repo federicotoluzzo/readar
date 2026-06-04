@@ -1,0 +1,38 @@
+[Unit]
+Description=Readar – Real Estate Visual Arbitrage Bot
+Documentation=https://github.com/youruser/readar
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# ──────────────────────────────────────────────
+# EDIT: replace "readar" with your actual Linux username
+User=readar
+Group=readar
+
+WorkingDirectory=/home/readar/readar
+EnvironmentFile=/home/readar/readar/.env
+
+# Use the virtual environment's Python interpreter
+ExecStart=/home/readar/readar/venv/bin/python main.py
+
+# Restart policy: restart on failure, but not if we exit cleanly (code 0)
+Restart=on-failure
+RestartSec=30s
+StartLimitInterval=300s
+StartLimitBurst=5
+
+# Logging goes to systemd journal (in addition to readar.log)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=readar
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/readar/readar
+
+[Install]
+WantedBy=multi-user.target
